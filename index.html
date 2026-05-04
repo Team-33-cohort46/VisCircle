@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Portfolio</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- nav rechts zum wechseln -->
+  <nav id="page-nav">
+    <a href="#flakon" class="nav-link active">Flakon</a>
+    <a href="#ring" class="nav-link">Ring</a>
+  </nav>
+
+  <!-- seite 1 -->
+  <div id="flakon" class="page">
+    <canvas id="canvas-flakon"></canvas>
+
+    <div id="flakon-controls">
+      <p>Farbe</p>
+      <div id="body-colors"></div>
+
+      <p>Metall</p>
+      <div id="metal-colors"></div>
+
+      <p>Glas</p>
+      <div id="glass-types"></div>
+
+      <p>Kamera</p>
+      <div>
+        <button data-view="hero">Vorne</button>
+        <button data-view="side">Seite</button>
+        <button data-view="top">Oben</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- seite 2 -->
+  <div id="ring" class="page">
+    <canvas id="canvas-ring"></canvas>
+
+    <div id="ring-controls">
+      <p>Band</p>
+      <div id="ring-band"></div>
+
+      <p>Stein</p>
+      <div id="ring-gem"></div>
+
+      <p>Kamera</p>
+      <div>
+        <button data-ring-view="front">Vorne</button>
+        <button data-ring-view="top">Oben</button>
+        <button data-ring-view="side">Seite</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+  <script>
+    // active link beim scrollen updaten
+    const pages = document.querySelectorAll('.page');
+    const links = document.querySelectorAll('.nav-link');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const i = [...pages].indexOf(e.target);
+          links.forEach((l, j) => l.classList.toggle('active', i === j));
+        }
+      });
+    }, { threshold: 0.5 });
+    pages.forEach(p => obs.observe(p));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+</html>
